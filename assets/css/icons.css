@@ -1,0 +1,74 @@
+.icon-command {
+  --element-icon: url("../icons/command.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-option {
+  --element-icon: url("../icons/option.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-panel {
+  --element-icon: url("../icons/panel-top.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-earth {
+  --element-icon: url("../icons/earth.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-double-check {
+  --element-icon: url("../icons/check-check.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-double {
+  --element-icon: url("../icons/double.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-natsumi {
+  --element-icon: url("../images/icon.webp");
+  background-image: var(--element-icon);
+}
+
+.icon-unifier {
+  --element-icon: url("../images/unifier.webp");
+  background-image: var(--element-icon);
+}
+
+.icon-pause {
+  --element-icon: url("../icons/pause.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-rewind {
+  --element-icon: url("../icons/rewind.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-skip {
+  --element-icon: url("../icons/skip.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-volume {
+  --element-icon: url("../icons/volume.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-code {
+  --element-icon: url("../icons/code.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-download {
+  --element-icon: url("../icons/download.svg");
+  background-image: var(--element-icon);
+}
+
+.icon-cursor {
+  --element-icon: url("../icons/cursor.svg");
+  background-image: var(--element-icon);
+}

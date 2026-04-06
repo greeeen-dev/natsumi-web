@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Natsumi Browser 🦋</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/images/natsumi-glass.webp">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/icons.css">
+    <link href='https://fonts.googleapis.com/css?family=Inter' rel='stylesheet'>
+    <link href="https://fonts.googleapis.com/css?family=Quicksand" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=JetBrains+Mono' rel='stylesheet'>
+</head>
+<body>
+    <div class="natsumi-navigation">
+        <img src="assets/images/natsumi-glass.webp" alt="Natsumi icon" class="natsumi-navigation-logo">
+        <div class="natsumi-navigation-links">
+            <a id="natsumi-navigation-home" class="natsumi-navigation-link" href="/">
+                <div class="natsumi-navigation-link-icon"></div>
+                <div class="natsumi-navigation-link-name">Home</div>
+            </a>
+            <a id="natsumi-navigation-github" class="natsumi-navigation-link" href="https://github.com/greeeen-dev/natsumi-browser">
+                <div class="natsumi-navigation-link-icon"></div>
+                <div class="natsumi-navigation-link-name">GitHub</div>
+            </a>
+            <a id="natsumi-navigation-discord" class="natsumi-navigation-link" href="/discord">
+                <div class="natsumi-navigation-link-icon"></div>
+                <div class="natsumi-navigation-link-name">Discord</div>
+            </a>
+        </div>
+        <div class="natsumi-navigation-hamburger"></div>
+    </div>
+    <div class="natsumi-block" id="natsumi-landing-index">
+        <img id="natsumi-landing-kawaii" src="assets/images/kawaii.webp" alt="Natsumi Kawaii Logo">
+        <div class="natsumi-subheading text-center">
+            Welcome to your <span>personal</span> internet.
+        </div>
+        <div class="natsumi-landing-buttons">
+            <a class="natsumi-button natsumi-button-primary" href="https://github.com/greeeen-dev/natsumi-browser/releases/latest">
+                <div class="natsumi-button-icon icon-download"></div>
+                <div class="natsumi-button-text">
+                    Get Natsumi
+                </div>
+            </a>
+            <a class="natsumi-button" href="https://github.com/greeeen-dev/natsumi-browser">
+                <div class="natsumi-button-icon icon-code"></div>
+                <div class="natsumi-button-text">
+                    Source code
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="natsumi-block" id="natsumi-install-test">
+        <!--
+        By default, this will show partially installed status.
+        If Natsumi Append is installed, it should modify this to fully installed.
+        -->
+        <div class="natsumi-install-icon"></div>
+        <div class="natsumi-install-text">Natsumi is partially installed</div>
+        <div class="natsumi-install-description">
+            Natsumi is installed, but Natsumi Append could not be detected.<br>
+            If you wanted a CSS-only installation, you can ignore this message.
+        </div>
+    </div>
+    <div class="natsumi-block">
+        <div class="natsumi-heading text-center">
+            Yours to design.
+        </div>
+        <div class="natsumi-body text-center">
+            Beautiful, modern, usable, yet extremely customizable. No authoritarian design philosophies.<br>
+            Natsumi balances design and user freedom and doesn't lean on one over the other.
+        </div>
+        <div class="natsumi-image-stack">
+            <img src="assets/images/design-1.webp" alt="Natsumi Design 1">
+            <img src="assets/images/design-2.webp" alt="Natsumi Design 2">
+            <img src="assets/images/design-3.webp" alt="Natsumi Design 3">
+        </div>
+    </div>
+    <div class="natsumi-block">
+        <div class="natsumi-block-flex">
+            <div class="natsumi-block-flex-section">
+                <div class="natsumi-heading">
+                    Shortcuts with<br>
+                    <strong><i>full control.</i></strong>
+                </div>
+                <div class="natsumi-body">
+                    Hate defaults? Had enough of shortcut conflicts between browser and sites? Natsumi lets you have
+                    <strong>complete shortcuts control</strong>.
+                </div>
+            </div>
+            <div class="natsumi-block-flex-section vertical-align">
+                <div class="natsumi-shortcut-group">
+                    <div class="natsumi-shortcut-container">
+                        <div class="natsumi-shortcut-icon icon-command"></div>
+                    </div>
+                    <div class="natsumi-shortcut-container">
+                        <div class="natsumi-shortcut-icon icon-option"></div>
+                    </div>
+                    <div class="natsumi-shortcut-container">
+                        <div class="natsumi-shortcut-text">C</div>
+                    </div>
+                </div>
+                <div class="natsumi-conflict-group">
+                    <div class="natsumi-conflict-container panel-selected">
+                        <div class="natsumi-conflict-icon icon-panel"></div>
+                    </div>
+                    <div class="natsumi-conflict-container">
+                        <div class="natsumi-conflict-icon icon-earth"></div>
+                    </div>
+                    <div class="natsumi-conflict-container">
+                        <div class="natsumi-conflict-icon icon-double-check"></div>
+                    </div>
+                    <div class="natsumi-conflict-container">
+                        <div class="natsumi-conflict-icon icon-double"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="natsumi-block">
+        <div class="natsumi-block-flex">
+            <div class="natsumi-block-flex-section vertical-align">
+                <div class="natsumi-miniplayer-group">
+                    <div class="natsumi-miniplayer-icon icon-natsumi"></div>
+                    <div class="natsumi-miniplayer-icon icon-rewind"></div>
+                    <div class="natsumi-miniplayer-icon icon-pause"></div>
+                    <div class="natsumi-miniplayer-icon icon-skip"></div>
+                    <div class="natsumi-miniplayer-icon icon-volume"></div>
+                </div>
+                <div class="natsumi-miniplayer-group">
+                    <div class="natsumi-miniplayer-icon icon-unifier"></div>
+                    <div class="natsumi-miniplayer-icon icon-rewind"></div>
+                    <div class="natsumi-miniplayer-icon icon-pause"></div>
+                    <div class="natsumi-miniplayer-icon icon-skip"></div>
+                    <div class="natsumi-miniplayer-icon icon-volume"></div>
+                </div>
+            </div>
+            <div class="natsumi-block-flex-section">
+                <div class="natsumi-heading">
+                    More ways to jam.
+                </div>
+                <div class="natsumi-body">
+                    Control your websites' media right from the sidebar with the Miniplayer. Support for multiple Miniplayers at a time included.
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="natsumi-block">
+        <div class="natsumi-block-flex">
+            <div class="natsumi-block-flex-section">
+                <div class="natsumi-heading">
+                    Quick glimpses before committing.
+                </div>
+                <div class="natsumi-body">
+                    Glimpse lets you take a quick peek at a website (or multiple websites) to let you decide if it's
+                    worth keeping or not.
+                </div>
+            </div>
+            <div class="natsumi-block-flex-section vertical-align">
+                <div class="natsumi-glimpse-group">
+                    <div class="natsumi-glimpse-parent">
+                        <div class="natsumi-glimpse-child">
+                            <div class="natsumi-glimpse-child-image"></div>
+                            <div class="natsumi-glimpse-child-line"></div>
+                            <div class="natsumi-glimpse-child-line-short"></div>
+                        </div>
+                    </div>
+                    <div class="natsumi-glimpse-cursor icon-cursor"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="natsumi-footer">
+        <div class="natsumi-footer-text">
+            Made with ❤️ by <a href="https://greeeen.dev">Green (@greeeen-dev)</a>
+        </div>
+    </div>
+</body>
+</html>
