@@ -15,6 +15,9 @@
   --natsumi-mat-th-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
   --natsumi-mat-th-border: 2px solid rgba(20, 20, 20, 0.1);
   --natsumi-mat-th-border-thin: 1px solid rgba(20, 20, 20, 0.1);
+  --natsumi-mat-sd-background: color-mix(in srgb, var(--natsumi-primary-color) 10%, white 90%);
+  --natsumi-mat-sd-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+  --natsumi-mat-sd-border: 1px solid rgba(20, 20, 20, 0.4);
   --global-transition-time: 0.3s;
   --text-color: black;
 
@@ -26,6 +29,8 @@
     --natsumi-mat-th-background: color-mix(in srgb, var(--natsumi-colors-secondary) 30%, rgba(0, 0, 0, 0.8));
     --natsumi-mat-th-border: 2px solid rgba(235, 235, 235, 0.1);
     --natsumi-mat-th-border-thin: 1px solid rgba(235, 235, 235, 0.1);
+    --natsumi-mat-sd-background: color-mix(in srgb, var(--natsumi-colors-secondary) 20%, #0f0f0f 80%);
+    --natsumi-mat-sd-border: 1px solid rgba(255, 255, 255, 0.2);
     --text-color: white;
   }
 }
@@ -41,14 +46,14 @@ body {
 }
 
 /* Fonts */
-.natsumi-heading {
+.natsumi-heading, .natsumi-feature-header {
   font-family: "Quicksand", sans-serif;
   color: var(--text-color);
   transition: color 0.3s ease;
   font-weight: bolder;
 }
 
-.natsumi-subheading, .natsumi-body {
+.natsumi-subheading, .natsumi-body, .natsumi-feature-body {
   font-family: "Inter", sans-serif;
   color: var(--text-color);
   transition: color 0.3s ease;
@@ -76,6 +81,11 @@ body {
   border-radius: 40px;
   z-index: 999;
 
+  @media (max-width: 600px) {
+    width: 90vw;
+    margin-inline: 5vw;
+  }
+
   .natsumi-navigation-logo {
     width: 50px;
     height: 50px;
@@ -89,7 +99,31 @@ body {
     gap: 4px;
 
     @media (max-width: 768px) {
-      display: none;
+      position: absolute;
+      transition: opacity 0.2s ease, scale 0.2s ease, translate 0.2s ease;
+      opacity: 0;
+      scale: 1 0;
+      margin-top: 88px;
+      margin-left: -14px;
+      flex-direction: column;
+      width: calc(100% - 32px);
+      border-radius: 36px;
+      height: fit-content;
+      padding: 16px;
+      background: var(--natsumi-mat-sd-background);
+      border: var(--natsumi-mat-sd-border);
+      box-shadow: var(--natsumi-mat-sd-shadow);
+      translate: 0 -50%;
+
+      &[natsumi-hamburger-active] {
+        scale: 1 1;
+        opacity: 1;
+        translate: 0;
+      }
+
+      .natsumi-navigation-link {
+        min-height: 40px;
+      }
     }
 
     .natsumi-navigation-link {
@@ -166,13 +200,49 @@ body {
   }
 
   .natsumi-navigation-hamburger {
+    display: none;
     width: 40px;
     height: 40px;
     margin: 10px;
-    display: none;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
 
     @media (max-width: 768px) {
       display: flex;
+    }
+
+    &::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      margin: 10px;
+      background-color: black;
+      mask-image: url("../icons/menu.svg");
+      mask-size: 20px;
+      mask-position: center;
+      mask-repeat: no-repeat;
+      transition: background-color 0.2s ease;
+
+      @media (prefers-color-scheme: dark) {
+        background-color: white;
+      }
+    }
+
+    &:hover {
+      background-color: var(--natsumi-colors-primary);
+      cursor: pointer;
+
+      @media (prefers-color-scheme: dark) {
+        background-color: var(--natsumi-primary-color);
+      }
+
+      &::before {
+        background-color: white;
+
+        @media (prefers-color-scheme: dark) {
+          background-color: black;
+        }
+      }
     }
   }
 }
@@ -274,6 +344,17 @@ body {
 }
 
 /* Buttons */
+.natsumi-buttons {
+  display: flex;
+  width: fit-content;
+  gap: 6px;
+  margin-top: 16px;
+
+  &.natsumi-buttons-center {
+    margin-inline: auto;
+  }
+}
+
 .natsumi-button {
   display: flex;
   height: 40px;
@@ -667,10 +748,57 @@ body {
   }
 }
 
+.natsumi-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @media (max-width: 768px) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .natsumi-feature {
+    border-radius: 10px;
+    background-color: var(--natsumi-mat-sd-background);
+    border: var(--natsumi-mat-sd-border);
+    box-shadow: var(--natsumi-mat-sd-shadow);
+    padding: 24px;
+
+    .natsumi-feature-header {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .natsumi-feature-body {
+      font-size: 16px;
+    }
+  }
+}
+
 .vertical-align {
   display: flex;
   flex-direction: column;
   margin-block: auto;
+}
+
+.natsumi-link {
+  --natsumi-link-base-color: color-mix(var(--natsumi-primary-color) 85%, black);
+  --natsumi-link-color: var(--natsumi-link-base-color);
+  color: var(--natsumi-link-color);
+  transition: color 0.2s ease;
+
+  @media (prefers-color-scheme: dark) {
+    --natsumi-link-base-color: var(--natsumi-primary-color);
+  }
+
+  &:hover {
+    --natsumi-link-color: color-mix(in srgb, var(--natsumi-link-base-color) 80%, black);
+  }
+
+  &:hover:active {
+    --natsumi-link-color: color-mix(in srgb, var(--natsumi-link-base-color) 70%, black);
+  }
 }
 
 /* Footer */
